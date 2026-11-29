@@ -47,7 +47,16 @@ REM blog.ts, paginas legales que el usuario limpia a mano).
 git add -- src/data/products.ts >> "%~dp0check-prices.log" 2>&1
 git diff --cached --quiet -- src/data/products.ts
 if errorlevel 1 (
-  git commit -m "chore(precios): refresco semanal automatico" >> "%~dp0check-prices.log" 2>&1 && git push origin main >> "%~dp0check-prices.log" 2>&1
+  git commit -m "chore(precios): refresco semanal automatico" >> "%~dp0check-prices.log" 2>&1
+  if not errorlevel 1 (
+    REM Historial de precios (aviso "buen momento" de la ficha): sale del git de
+    REM products.ts, asi que se regenera DESPUES del commit de precios. Si falla
+    REM no bloquea: los precios se publican igual (29/11/2026).
+    node scripts\price-history.mjs >> "%~dp0check-prices.log" 2>&1
+    git add -- src/data/price-history.json >> "%~dp0check-prices.log" 2>&1
+    git diff --cached --quiet -- src/data/price-history.json || git commit -m "chore(precios): historial de precios" >> "%~dp0check-prices.log" 2>&1
+    git push origin main >> "%~dp0check-prices.log" 2>&1
+  )
   if errorlevel 1 (
     echo ATENCION: no se pudo guardar o subir products.ts. Los precios nuevos NO estan publicados. >> "%~dp0check-prices.log"
     "C:\Users\juand\AppData\Local\Python\pythoncore-3.14-64\python.exe" "c:\Users\juand\Proyectos\automation\aviso_rutina.py" --site humisalud --fallo publicar >> "%~dp0check-prices.log" 2>&1

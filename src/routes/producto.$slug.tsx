@@ -14,6 +14,7 @@ import { fmt, productImageAlt } from "@/lib/product-format";
 import { HealthInsights } from "@/components/site/HealthInsights";
 import { AtributosClave } from "@/components/site/AtributosClave";
 import { CalendarDays, Droplet, Gauge, Ruler, Volume2 } from "lucide-react";
+import { getHistorial, momentoDeCompra, euros } from "@/lib/price-history";
 
 /**
  * Cuánto tiempo damos por bueno un precio desde que se comprobó.
@@ -78,13 +79,23 @@ export const Route = createFileRoute("/producto/$slug")({
       : p
         ? `${p.nombre} — análisis HumiSalud`
         : "Análisis de producto — HumiSalud";
+    // null cuando el precio comprobado ya ha caducado -> no se publica `offers`.
+    const validoHasta = p?.precioComprobadoEn ? precioValidoHasta(p.precioComprobadoEn) : null;
+    // En la plantilla genérica el fragmento arranca por el dato que decide el
+    // clic: precio comprobado (si sigue vigente) y el mínimo que hemos visto.
+    // La web se reconstruye con cada refresco semanal, así que no se desfasa.
+    const h = p ? getHistorial(p.slug) : null;
+    const cabezaPrecio =
+      p && validoHasta && typeof p.precioMin === "number" && isDisponible(p)
+        ? `${euros(p.precioMin)} en Amazon${
+            h && h.min.price < p.precioMin ? ` (mínimo visto: ${euros(h.min.price)})` : ""
+          }. `
+        : "";
     const desc = seo
       ? seo.desc
       : p
-        ? `Análisis editorial del ${p.nombre} (${p.marca}): tecnología ${p.tecnologia}, ventajas, inconvenientes y para quién es.`
+        ? `${cabezaPrecio}Análisis del ${p.nombre} (${p.marca}): tecnología ${p.tecnologia}, ventajas, pegas y para quién es.`
         : "";
-    // null cuando el precio comprobado ya ha caducado -> no se publica `offers`.
-    const validoHasta = p?.precioComprobadoEn ? precioValidoHasta(p.precioComprobadoEn) : null;
     return {
       meta: [
         { title },
@@ -197,6 +208,13 @@ function ProductoPage() {
   const { producto: p } = Route.useLoaderData();
   const alternativas = productos.filter((x) => x.slug !== p.slug && isDisponible(x)).slice(0, 3);
   const postsRelacionados = getPostsRelacionadosConProducto(p.nombre).slice(0, 3);
+  // Solo con precio vigente (misma ventana que `offers`): con un precio caducado
+  // no se puede decir si hoy es buen momento.
+  const precioVigente =
+    isDisponible(p) && p.precioComprobadoEn && precioValidoHasta(p.precioComprobadoEn)
+      ? p.precioMin
+      : undefined;
+  const momento = momentoDeCompra(getHistorial(p.slug), precioVigente);
 
   return (
     <article className="mx-auto max-w-4xl px-5 py-12 sm:py-16">
@@ -245,6 +263,18 @@ function ProductoPage() {
               posicion="ficha-hero"
             />
           </div>
+          {momento && (
+            <div
+              className={`mt-4 max-w-xl rounded-lg border px-4 py-3 text-sm ${
+                momento.nivel === "alto" ? "border-border" : "border-primary/40 bg-primary/5"
+              }`}
+            >
+              <p className="font-semibold text-foreground">
+                ¿Buen momento para comprarlo? {momento.titulo}
+              </p>
+              <p className="text-muted-foreground">{momento.detalle}</p>
+            </div>
+          )}
           <p className="mt-3 text-xs text-muted-foreground inline-flex items-center gap-1.5">
             <CalendarDays className="h-3.5 w-3.5" /> Actualizado el{" "}
             {new Date(p.fechaActualizacion).toLocaleDateString("es-ES", {
