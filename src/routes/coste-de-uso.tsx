@@ -1,18 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CostTable } from "@/components/site/CostTable";
+import { ConsumoModelos, filasConsumo } from "@/components/site/ConsumoModelos";
+
+// 29/11/2026: posición 7,8 y 386 impresiones en 90 días con 0 clics. La
+// descripción anterior ya daba la respuesta («unos 30 W») y nadie necesitaba
+// entrar. Ahora promete lo que solo está aquí: el gasto modelo a modelo.
+const FILAS = filasConsumo();
+const TITULO = `Cuánto consume un humidificador: ${FILAS.length} modelos en €/mes`;
 
 export const Route = createFileRoute("/coste-de-uso")({
   head: () => ({
     meta: [
-      { title: "Cuánto consume un humidificador: W, kWh y €/mes | HumiSalud" },
+      { title: `${TITULO} | HumiSalud` },
       {
         name: "description",
-        content:
-          "Un ultrasónico gasta unos 30 W y uno de vapor caliente, diez veces más. Calcula tu gasto en €/mes con tus horas y tu precio del kWh.",
+        content: `Lo que gasta de luz cada uno de los ${FILAS.length} humidificadores que hemos analizado, del que menos consume al que más, y calculadora con tus horas y tu tarifa.`,
       },
       {
         property: "og:title",
-        content: "Cuánto consume un humidificador: W, kWh y €/mes | HumiSalud",
+        content: `${TITULO} | HumiSalud`,
       },
       { property: "og:url", content: "https://humisalud.com/coste-de-uso" },
     ],
@@ -44,6 +50,8 @@ function Page() {
         <CostTable />
       </div>
 
+      <ConsumoModelos />
+
       <section className="mt-14 max-w-3xl">
         <h2 className="font-display text-2xl font-semibold">Qué gasta cada tecnología</h2>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -54,7 +62,7 @@ function Page() {
           modelo híbrido queda en medio según use frío o calor.
         </p>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-          Con la luz a unos 0,15 €/kWh, un ultrasónico de 25 W ocho horas al día ronda 1 €/mes,
+          Con la luz a unos 0,18 €/kWh, un ultrasónico de 25 W ocho horas al día ronda 1 €/mes,
           mientras que un vapor caliente de 300 W en el mismo uso se va por encima de 10 €/mes. Para
           gastar menos, usa el modo automático (así no nebuliza de más) y tira de vapor frío salvo
           que necesites calentar el ambiente.
