@@ -11,7 +11,8 @@ const TITULO = `Cuánto consume un humidificador: ${FILAS.length} modelos en €
 export const Route = createFileRoute("/coste-de-uso")({
   head: () => ({
     meta: [
-      { title: `${TITULO} | HumiSalud` },
+      // Sin «| HumiSalud»: con él pasa de 60 caracteres y Google lo corta.
+      { title: TITULO },
       {
         name: "description",
         content: `Lo que gasta de luz cada uno de los ${FILAS.length} humidificadores que hemos analizado, del que menos consume al que más, y calculadora con tus horas y tu tarifa.`,
