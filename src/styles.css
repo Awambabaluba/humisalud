@@ -331,13 +331,13 @@
     var(--color-paper);
   overflow: hidden;
   pointer-events: none;
-  animation: intro-fade-out 0.7s ease 7.5s forwards;
+  animation: intro-fade-out 0.4s ease 1.4s forwards;
 }
 .intro-overlay-closing {
-  animation: intro-fade-out 0.5s ease forwards;
+  animation: intro-fade-out 0.4s ease forwards;
 }
 .intro-reduced {
-  animation: intro-fade-out 0.5s ease 2.6s forwards;
+  animation: intro-fade-out 0.4s ease 0.8s forwards;
 }
 
 .intro-scene {
@@ -402,7 +402,7 @@
   line-height: 1;
   color: var(--color-primary);
   margin: 0;
-  animation: intro-word-zoom 7.5s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  animation: intro-word-zoom 1.8s cubic-bezier(0.2, 0.65, 0.25, 1) both;
   transform-origin: 50% 50%;
   text-shadow: 0 6px 40px color-mix(in oklab, var(--color-primary) 28%, transparent);
   will-change: transform, opacity;
@@ -413,7 +413,7 @@
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--color-muted-foreground);
-  animation: intro-tagline-zoom 7.5s ease both;
+  animation: intro-tagline-zoom 1.8s ease both;
   will-change: transform, opacity;
 }
 

@@ -62,12 +62,41 @@ function Home() {
   );
 }
 
+// El número de analizados y el mes salen del catálogo real (antes ponía «42»
+// con 12 productos y «junio 2026» fijo). El mes es el de la última comprobación
+// de precios, que actualiza la rutina semanal.
+const MESES_EN = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+function mesRevision(meses: string[]) {
+  const ultima = productos
+    .map((p) => p.precioComprobadoEn)
+    .filter((f): f is string => Boolean(f))
+    .sort()
+    .at(-1);
+  if (!ultima) return null;
+  const [y, m] = ultima.split("-");
+  return `${meses[Number(m) - 1]} ${y}`;
+}
+
 function PageTitle() {
+  const mes = mesRevision(MESES_EN);
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-4xl px-5 pt-14 pb-12 sm:pt-20 sm:pb-16 text-center">
         <p className="text-xs uppercase tracking-[0.22em] text-primary font-medium">
-          Buying guide · Updated June 2026
+          Buying guide{mes ? ` · Prices checked in ${mes}` : ""}
         </p>
         <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
           <span className="text-foreground">Best humidifiers of 2026:</span>{" "}
@@ -79,9 +108,7 @@ function PageTitle() {
         </p>
         <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
           We analysed{" "}
-          <strong className="text-foreground font-medium">
-            42 ultrasonic and evaporative humidifiers
-          </strong>{" "}
+          <strong className="text-foreground font-medium">{productos.length} humidifiers</strong>{" "}
           for the bedroom, baby, living room and allergies. We compare m² performance, dB noise,
           runtime, cleaning and real monthly running cost.
         </p>
@@ -105,7 +132,9 @@ function PageTitle() {
         <dl className="mx-auto mt-10 grid max-w-md grid-cols-3 gap-4 rounded-2xl border border-border bg-secondary/40 p-5 sm:p-6">
           <div>
             <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Analysed</dt>
-            <dd className="mt-1 font-display text-2xl sm:text-3xl font-semibold">42</dd>
+            <dd className="mt-1 font-display text-2xl sm:text-3xl font-semibold">
+              {productos.length}
+            </dd>
           </div>
           <div>
             <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Criteria</dt>

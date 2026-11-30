@@ -63,12 +63,41 @@ function Home() {
   );
 }
 
+// El número de analizados y el mes salen del catálogo real (antes ponía «42»
+// con 12 productos y «junio 2026» fijo). El mes es el de la última comprobación
+// de precios, que actualiza la rutina semanal.
+const MESES_ES = [
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
+];
+function mesRevision(meses: string[]) {
+  const ultima = productos
+    .map((p) => p.precioComprobadoEn)
+    .filter((f): f is string => Boolean(f))
+    .sort()
+    .at(-1);
+  if (!ultima) return null;
+  const [y, m] = ultima.split("-");
+  return `${meses[Number(m) - 1]} de ${y}`;
+}
+
 function PageTitle() {
+  const mes = mesRevision(MESES_ES);
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-4xl px-5 pt-14 pb-12 sm:pt-20 sm:pb-16 text-center">
         <p className="text-xs uppercase tracking-[0.22em] text-primary font-medium">
-          Guía de compra · Actualizado junio 2026
+          Guía de compra{mes ? ` · Precios revisados en ${mes}` : ""}
         </p>
         <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
           <span className="text-foreground">Mejores humidificadores de 2026:</span>{" "}
@@ -83,7 +112,7 @@ function PageTitle() {
         <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
           Hemos analizado{" "}
           <strong className="text-foreground font-medium">
-            42 humidificadores ultrasónicos y evaporativos
+            {productos.length} humidificadores
           </strong>{" "}
           para dormitorio, bebé, salón y alergias. Comparamos rendimiento por m², ruido en dB,
           autonomía, limpieza y coste real de luz al mes.
@@ -117,7 +146,9 @@ function PageTitle() {
             <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">
               Analizados
             </dt>
-            <dd className="mt-1 font-display text-2xl sm:text-3xl font-semibold">42</dd>
+            <dd className="mt-1 font-display text-2xl sm:text-3xl font-semibold">
+              {productos.length}
+            </dd>
           </div>
           <div>
             <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">

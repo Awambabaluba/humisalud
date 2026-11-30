@@ -22,17 +22,33 @@ export function IntroOverlay() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReducedMotion(reduced);
 
-    const t1 = window.setTimeout(() => setClosing(true), reduced ? 2600 : 7500);
-    const t2 = window.setTimeout(() => setMounted(false), reduced ? 3100 : 8200);
+    // 30/11/2026: antes duraba 7,5 s en cada visita y en el móvil no se podía
+    // saltar. Ahora 1,8 s, solo la primera vez por sesión, y se quita al tocar,
+    // hacer scroll o pulsar una tecla. Los tiempos van a juego con styles.css.
+    const CLAVE = "humisalud-intro-vista";
+    let yaVista = false;
+    try {
+      yaVista = window.sessionStorage.getItem(CLAVE) === "1";
+      window.sessionStorage.setItem(CLAVE, "1");
+    } catch {
+      // Sin sessionStorage (modo privado estricto): se enseña y ya.
+    }
     const skip = () => {
       setClosing(true);
-      window.setTimeout(() => setMounted(false), 500);
+      window.setTimeout(() => setMounted(false), 400);
     };
-    window.addEventListener("keydown", skip, { once: true });
+    if (yaVista) {
+      skip();
+      return;
+    }
+    const t1 = window.setTimeout(() => setClosing(true), reduced ? 800 : 1400);
+    const t2 = window.setTimeout(() => setMounted(false), reduced ? 1300 : 1900);
+    const eventos = ["keydown", "pointerdown", "touchstart", "wheel", "scroll"] as const;
+    eventos.forEach((e) => window.addEventListener(e, skip, { once: true, passive: true }));
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
-      window.removeEventListener("keydown", skip);
+      eventos.forEach((e) => window.removeEventListener(e, skip));
     };
   }, []);
 
