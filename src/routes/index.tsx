@@ -10,6 +10,7 @@ import { MethodologyBlock } from "@/components/site/MethodologyBlock";
 import { FAQ } from "@/components/site/FAQ";
 import { AffiliateDisclosure } from "@/components/site/AffiliateDisclosure";
 import { IntroOverlay } from "@/components/site/IntroOverlay";
+import { HeroMist } from "@/components/site/HeroMist";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -50,6 +51,7 @@ function Home() {
   return (
     <>
       <IntroOverlay />
+      <HeroMist />
       <PageTitle />
 
       <CategoriasSection />
