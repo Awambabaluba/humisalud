@@ -15,7 +15,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { BreezeBackground } from "@/components/site/BreezeBackground";
 import { LocaleProvider } from "@/i18n/LocaleContext";
-import { installChunkReloadHandler } from "@/lib/chunk-reload";
+import { installChunkReloadHandler, reloadIfChunkError } from "@/lib/chunk-reload";
 
 function NotFoundComponent() {
   return (
@@ -42,12 +42,16 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    reloadIfChunkError(error);
   }, [error]);
   return (
     <div className="flex min-h-[60vh] items-center justify-center px-4">
       <div className="max-w-md text-center">
         <h1 className="font-display text-2xl font-semibold">Algo no ha cargado bien</h1>
         <p className="mt-2 text-sm text-muted-foreground">Puedes reintentar o volver al inicio.</p>
+        {error?.message && (
+          <p className="mt-3 break-words text-[11px] text-muted-foreground/70">{error.message}</p>
+        )}
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {

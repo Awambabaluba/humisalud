@@ -97,6 +97,26 @@ export function HeroMist() {
   useEffect(() => {
     const cv = lienzo.current;
     if (!cv || typeof window === "undefined") return;
+    // El vapor es decoración: si algo falla en un móvil concreto, se queda sin
+    // vapor, pero nunca debe tumbar la página.
+    try {
+      return arrancar(cv);
+    } catch {
+      return;
+    }
+  }, []);
+
+  return (
+    <canvas
+      ref={lienzo}
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+    />
+  );
+}
+
+function arrancar(cv: HTMLCanvasElement): (() => void) | undefined {
+  {
     const gl = cv.getContext("webgl", { premultipliedAlpha: true, antialias: false });
     if (!gl) return;
 
@@ -164,24 +184,16 @@ export function HeroMist() {
       }
       raf = requestAnimationFrame(paso);
     };
-    const arrancar = () => {
+    const seguir = () => {
       if (!raf && !document.hidden) raf = requestAnimationFrame(paso);
     };
-    document.addEventListener("visibilitychange", arrancar);
-    arrancar();
+    document.addEventListener("visibilitychange", seguir);
+    seguir();
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", medir);
-      document.removeEventListener("visibilitychange", arrancar);
+      document.removeEventListener("visibilitychange", seguir);
     };
-  }, []);
-
-  return (
-    <canvas
-      ref={lienzo}
-      aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
-    />
-  );
+  }
 }

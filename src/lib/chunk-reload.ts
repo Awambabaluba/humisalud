@@ -39,8 +39,16 @@ export function installChunkReloadHandler() {
   });
   window.addEventListener("unhandledrejection", (event) => {
     const reason = event?.reason;
-    const msg =
-      (reason && (reason.message || String(reason))) || "";
+    const msg = (reason && (reason.message || String(reason))) || "";
     if (isChunkLoadError(msg)) tryReload();
   });
+}
+
+// Para la pantalla de error del router: si el fallo es un trozo de código
+// caducado (la página se abrió antes de un despliegue), recarga una vez.
+export function reloadIfChunkError(error: unknown) {
+  if (typeof window === "undefined") return;
+  const msg = (error instanceof Error ? error.message : String(error ?? "")) || "";
+  if (isChunkLoadError(msg) || /Failed to load module script|Unable to preload CSS/i.test(msg))
+    tryReload();
 }
