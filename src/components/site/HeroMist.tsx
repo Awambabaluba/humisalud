@@ -13,7 +13,12 @@ void main() { gl_Position = vec4(p, 0.0, 1.0); }
 `;
 
 const FRAG = `
+// En móvil, mediump deja el ruido plano (no se ve vapor): pedir highp si existe.
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform vec2 u_res;
 uniform float u_t;
 uniform float u_breath;
@@ -132,7 +137,8 @@ export function HeroMist() {
       const aliento =
         c < 0.4 ? Math.sin(((c / 0.4) * Math.PI) / 2) : Math.cos((((c - 0.4) / 0.6) * Math.PI) / 2);
       // Arranca algo avanzado para que el primer fotograma ya tenga vapor.
-      gl.uniform1f(uT, 40 + (ahora - t0) / 1000);
+      // El tiempo se recicla cada 10 min para que los números no crezcan sin fin.
+      gl.uniform1f(uT, 40 + (((ahora - t0) / 1000) % 600));
       gl.uniform1f(uBreath, aliento);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
