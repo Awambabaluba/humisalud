@@ -128,6 +128,7 @@ export const Route = createFileRoute("/blog/$slug")({
                 headline: post.titulo,
                 description: post.resumen,
                 datePublished: post.fecha,
+                dateModified: post.actualizado ?? post.fecha,
                 author: { "@type": "Organization", name: "HumiSalud" },
               }),
             },
@@ -181,6 +182,16 @@ function BlogPostPage() {
             month: "long",
             year: "numeric",
           })}
+          {post.actualizado && post.actualizado !== post.fecha && (
+            <span>
+              · Actualizado el{" "}
+              {new Date(post.actualizado).toLocaleDateString("es-ES", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </span>
+          )}
         </p>
       </header>
 

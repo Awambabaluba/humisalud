@@ -30,6 +30,8 @@ export interface BlogPost {
   /** Título corto para la etiqueta <title> (SEO) cuando `titulo` es demasiado largo para caber en 60 car. junto al sufijo " — HumiSalud". Si falta, se usa `titulo`. */
   metaTitulo?: string;
   fecha: string;
+  /** Fecha (AAAA-MM-DD) de la última revisión a fondo. Sale como dateModified en el JSON-LD y como «Actualizado el…» en la cabecera. */
+  actualizado?: string;
   resumen: string;
   /** Meta description corta (120-155 car.) cuando `resumen` es demasiado larga. Si falta, se usa `resumen`. */
   metaDescripcion?: string;
@@ -48,6 +50,7 @@ export const blogPosts: BlogPost[] = [
     titulo: "Humedad ideal en casa: cuánta debe haber y cuándo es demasiada",
     metaTitulo: "Humedad ideal en casa: entre el 40 y el 60 %",
     fecha: "2026-06-08",
+    actualizado: "2026-12-01",
     categoria: "Salud",
     resumen:
       "La humedad ideal en una casa está entre el 40 % y el 60 %, y en invierno con calefacción lo cómodo es quedarse entre el 40 % y el 50 %. Tabla por estancia, qué pasa si te sales por arriba o por abajo y qué hacer si el higrómetro marca 70, 77 u 80 %.",
