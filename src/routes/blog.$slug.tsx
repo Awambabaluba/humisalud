@@ -34,6 +34,67 @@ function conEnlaces(texto: string) {
   return partes;
 }
 
+const celdas = (fila: string) =>
+  fila
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((c) => c.trim());
+
+/**
+ * Un elemento de `contenido` puede ser, ademas de un parrafo:
+ * - un subtitulo, si empieza por "## " (los articulos largos no tenian H2 y
+ *   Google no veia la estructura de preguntas que responden);
+ * - una tabla, si empieza por "|" (filas separadas por \n, la primera es la
+ *   cabecera y la de guiones se ignora), para comparativas con datos.
+ * Los articulos antiguos no empiezan por ninguna de las dos cosas, asi que se
+ * siguen pintando igual.
+ */
+function Bloque({ texto }: { texto: string }) {
+  if (texto.startsWith("## ")) {
+    return (
+      <h2 className="pt-4 font-display text-2xl font-semibold tracking-tight text-foreground">
+        {texto.slice(3)}
+      </h2>
+    );
+  }
+  if (texto.startsWith("|")) {
+    const filas = texto
+      .split("\n")
+      .filter((f) => f.trim() && !/^[\s|:-]+$/.test(f))
+      .map(celdas);
+    const [cabecera, ...cuerpo] = filas;
+    return (
+      <div className="not-prose overflow-x-auto rounded-xl border border-border">
+        <table className="w-full text-sm">
+          <thead className="bg-secondary text-left">
+            <tr>
+              {cabecera.map((c, i) => (
+                <th key={i} className="px-4 py-2 font-medium">
+                  {conEnlaces(c)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {cuerpo.map((fila, i) => (
+              <tr key={i} className="border-t border-border align-top">
+                {fila.map((c, j) => (
+                  <td key={j} className={j === 0 ? "px-4 py-2 font-medium" : "px-4 py-2"}>
+                    {conEnlaces(c)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  return <p>{conEnlaces(texto)}</p>;
+}
+
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
     const post = getBlogPost(params.slug);
@@ -144,7 +205,7 @@ function BlogPostPage() {
           const imagen = post.imagenes?.[i];
           return (
             <div key={i}>
-              <p>{conEnlaces(parrafo)}</p>
+              <Bloque texto={parrafo} />
               {imagen && (
                 <figure className="mt-5 not-prose">
                   <img

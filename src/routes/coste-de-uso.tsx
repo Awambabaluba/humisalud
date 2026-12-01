@@ -5,8 +5,16 @@ import { ConsumoModelos, filasConsumo } from "@/components/site/ConsumoModelos";
 // 29/11/2026: posición 7,8 y 386 impresiones en 90 días con 0 clics. La
 // descripción anterior ya daba la respuesta («unos 30 W») y nadie necesitaba
 // entrar. Ahora promete lo que solo está aquí: el gasto modelo a modelo.
+// 01/12/2026: «cuanto consume un humidificador» (pos. 7) y «un humidificador
+// gasta mucha luz» (pos. 10). El título da la horquilla real de la tabla y la
+// descripción contesta el «¿gasta mucha luz?» con la misma cifra.
 const FILAS = filasConsumo();
-const TITULO = `Cuánto consume un humidificador: ${FILAS.length} modelos en €/mes`;
+const eur = (n: number) =>
+  n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const MIN = eur(Math.min(...FILAS.map((f) => f.eurMes)));
+const MAX = eur(Math.max(...FILAS.map((f) => f.eurMes)));
+const TITULO = `Cuánto consume un humidificador: de ${MIN} a ${MAX} €/mes`;
+const DESCRIPCION = `¿Gasta mucha luz un humidificador? No: los ${FILAS.length} que hemos analizado gastan de ${MIN} a ${MAX} € al mes en vapor frío, 8 h al día. Mira el tuyo.`;
 
 export const Route = createFileRoute("/coste-de-uso")({
   head: () => ({
@@ -15,7 +23,7 @@ export const Route = createFileRoute("/coste-de-uso")({
       { title: TITULO },
       {
         name: "description",
-        content: `Lo que gasta de luz cada uno de los ${FILAS.length} humidificadores que hemos analizado, del que menos consume al que más, y calculadora con tus horas y tu tarifa.`,
+        content: DESCRIPCION,
       },
       {
         property: "og:title",
@@ -41,6 +49,11 @@ function Page() {
         <h1 className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight">
           ¿Cuánto se gasta de luz un humidificador?
         </h1>
+        <p className="mt-3 text-base text-foreground">
+          Respuesta corta: no gasta mucha luz. Los {FILAS.length} humidificadores que hemos
+          analizado gastan entre {MIN} y {MAX} € al mes en vapor frío, encendidos 8 horas al día a
+          0,18 €/kWh. Abajo tienes la tabla modelo a modelo.
+        </p>
         <p className="mt-3 text-base text-muted-foreground">
           La diferencia entre tecnologías es bastante grande: un ultrasónico de andar por casa gasta
           menos de 1 € al mes, mientras que un vapor caliente a tope puede multiplicarlo por diez.
@@ -73,6 +86,13 @@ function Page() {
       <section className="mt-12 max-w-3xl">
         <h2 className="font-display text-2xl font-semibold">Preguntas frecuentes</h2>
         <div className="mt-5 space-y-5">
+          <div>
+            <h3 className="font-medium text-foreground">¿Un humidificador gasta mucha luz?</h3>
+            <p className="mt-1 text-muted-foreground">
+              No. Los {FILAS.length} modelos de nuestra tabla gastan entre {MIN} y {MAX} € al mes en
+              vapor frío con 8 horas al día. Solo el vapor caliente se nota de verdad en la factura.
+            </p>
+          </div>
           <div>
             <h3 className="font-medium text-foreground">
               ¿Cuánto gasta de luz un humidificador al mes?

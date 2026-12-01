@@ -7,18 +7,27 @@ import { FAQ } from "@/components/site/FAQ";
 import { MethodologyBlock } from "@/components/site/MethodologyBlock";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { getBlogPost } from "@/data/blog";
+import { filasConsumo } from "@/components/site/ConsumoModelos";
 import { ArrowRight } from "lucide-react";
 
-const TITLE = "Mejores humidificadores 2026 por habitación | HumiSalud";
+// 01/12/2026: Search Console (1/9-28/11) da posición 10 en «mejores
+// humidificadores 2026» pero 35-61 en «comparativa humidificadores» y «cuál es
+// el mejor humidificador». El título y la descripción nombran ahora las dos
+// búsquedas. Sin «| HumiSalud» para no pasar de 60 caracteres.
+const TITLE = "Mejores humidificadores 2026: comparativa y cuál elegir";
 const DESC =
-  "Ranking 2026 por habitación: el mejor para dormitorio, bebé, salón y alergias, con precio comprobado, ruido en dB y gasto de luz al mes.";
+  "¿Cuál es el mejor humidificador? Comparativa 2026 por uso: dormitorio, bebé, salón y alergias, con precio comprobado, ruido en dB y gasto de luz.";
+
+const num = (n: number) => n.toLocaleString("es-ES");
+const eur = (n: number) =>
+  n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
 export const Route = createFileRoute("/mejores-humidificadores")({
   head: () => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
+      { property: "og:title", content: `${TITLE} | HumiSalud` },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://humisalud.com/mejores-humidificadores" },
@@ -79,6 +88,67 @@ function Ranking() {
     },
   ];
 
+  // Respuesta directa a «¿cuál es el mejor humidificador?», sacada de los
+  // mismos elegidos del ranking: si cambia un elegido, cambia la respuesta.
+  const elegido = (k: keyof typeof mejoresPorCategoria) => getProducto(mejoresPorCategoria[k]);
+  const ruidoMinimo = Math.min(
+    ...productos.flatMap((p) => (typeof p.ruidoDb === "number" ? [p.ruidoDb] : [])),
+  );
+  const dorm = elegido("dormitorioSilencioso");
+  const bebe = elegido("bebe");
+  const salon = elegido("salon");
+  const alergias = elegido("alergias");
+  const general = elegido("general");
+  const barato = elegido("economico");
+  const respuestas = [
+    {
+      uso: "Para dormir",
+      p: dorm,
+      por:
+        dorm && typeof dorm.ruidoDb === "number"
+          ? `${num(dorm.ruidoDb)} dB en su modo más bajo${dorm.ruidoDb === ruidoMinimo ? ", el más silencioso que hemos fichado" : ""}`
+          : "",
+    },
+    {
+      uso: "Para el cuarto del bebé",
+      p: bebe,
+      por:
+        bebe?.tecnologia === "Evaporativo"
+          ? "evaporativo de vapor frío, sin polvo blanco y difícil de pasar de humedad"
+          : "",
+    },
+    {
+      uso: "Para un salón grande",
+      p: salon,
+      por:
+        salon && typeof salon.coberturaM2 === "number" && typeof salon.capacidadL === "number"
+          ? `hasta ${num(salon.coberturaM2)} m² y ${num(salon.capacidadL)} L de depósito`
+          : "",
+    },
+    {
+      uso: "Con alergias o agua dura",
+      p: alergias,
+      por: alergias?.tecnologia === "Evaporativo" ? "evaporativo, no suelta polvo blanco" : "",
+    },
+    {
+      uso: "Si quieres uno que encaje en casi cualquier casa",
+      p: general,
+      por: "el que recomendaríamos sin conocer tu caso",
+    },
+    {
+      uso: "Con poco presupuesto",
+      p: barato,
+      por:
+        barato && typeof barato.coberturaM2 === "number"
+          ? `para habitaciones pequeñas, de hasta ${num(barato.coberturaM2)} m²`
+          : "",
+    },
+  ].flatMap((r) => (r.p ? [{ ...r, p: r.p }] : []));
+
+  const consumo = filasConsumo();
+  const gastoMin = consumo.length ? Math.min(...consumo.map((f) => f.eurMes)) : 0;
+  const gastoMax = consumo.length ? Math.max(...consumo.map((f) => f.eurMes)) : 0;
+
   return (
     <article className="mx-auto max-w-4xl px-5 py-12 sm:py-16">
       <Breadcrumbs
@@ -89,14 +159,45 @@ function Ranking() {
           Ranking · Edición 2026
         </p>
         <h1 className="mt-3 font-display text-4xl sm:text-5xl font-semibold tracking-tight">
-          Los mejores humidificadores de 2026
+          Los mejores humidificadores de 2026: comparativa por habitación
         </h1>
         <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
           Selección basada en fichas técnicas oficiales, reseñas verificadas y nuestra rúbrica
           (cuántos m² cubren, cuánto cuestan de tener encendidos, ruido y facilidad de limpieza).
-          Última revisión: 17 de junio de 2026.
+          Ranking revisado en diciembre de 2026. Cada ficha indica el día en que comprobamos su
+          precio.
         </p>
       </header>
+
+      <section className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <h2 className="font-display text-2xl font-semibold">¿Cuál es el mejor humidificador?</h2>
+        <p className="mt-3 text-base leading-relaxed">
+          Depende de dónde lo vayas a poner. Esta es nuestra respuesta corta por uso, y debajo
+          tienes la comparativa completa con todos los modelos.
+        </p>
+        <ul className="mt-5 space-y-3 text-base leading-relaxed">
+          {respuestas.map(({ uso, p, por }) => (
+            <li key={uso}>
+              <span className="font-semibold">{uso}:</span>{" "}
+              <Link
+                to="/producto/$slug"
+                params={{ slug: p.slug }}
+                className="underline underline-offset-4 text-primary"
+              >
+                {p.nombre}
+              </Link>
+              {por && `, ${por}`}.
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-sm text-muted-foreground">
+          ¿No sabes qué tamaño necesitas? La{" "}
+          <Link to="/calculadora" className="underline underline-offset-4 text-primary">
+            calculadora
+          </Link>{" "}
+          te lo dice con los m² de tu habitación.
+        </p>
+      </section>
 
       <div className="mt-8">
         <AffiliateDisclosure />
@@ -174,6 +275,7 @@ function Ranking() {
         </p>
         <ul className="mt-5 space-y-3">
           {[
+            "levoit-dual-200s-vs-neoclassic-450s",
             "evaporativo-vs-ultrasonico-cual-elegir",
             "humedad-ideal-en-casa-2026",
             "fiebre-del-humidificador-prevencion",
@@ -203,6 +305,26 @@ function Ranking() {
       <section className="mt-16">
         <FAQ
           items={[
+            {
+              q: "¿Cuál es el mejor humidificador?",
+              a: `Depende del uso. ${respuestas.map((r) => `${r.uso}, el ${r.p.nombre}`).join(". ")}. Debajo de cada uno explicamos por qué.`,
+            },
+            {
+              q: "¿Es mejor un humidificador ultrasónico o uno evaporativo?",
+              a: "El ultrasónico es más silencioso y más barato, pero con agua del grifo dura suelta polvo blanco y conviene usar agua destilada. El evaporativo no suelta polvo blanco y le cuesta mucho pasarse de humedad, a cambio de un filtro que hay que cambiar y algo más de ruido.",
+            },
+            {
+              q: "¿Qué tamaño de humidificador necesito?",
+              a: "Depende de los metros cuadrados y de la altura del techo. En nuestro catálogo, los modelos pensados para dormitorio llevan de 3 a 4,5 litros y los de salón, de 6 litros en adelante. Para tu caso exacto, la calculadora te da el caudal y el depósito con los m² de tu habitación.",
+            },
+            ...(consumo.length
+              ? [
+                  {
+                    q: "¿Un humidificador gasta mucha luz?",
+                    a: `No. Los ${consumo.length} modelos analizados con consumo publicado gastan entre ${eur(gastoMin)} y ${eur(gastoMax)} al mes en vapor frío, con 8 horas al día a 0,18 €/kWh. El vapor caliente sí se nota en la factura.`,
+                  },
+                ]
+              : []),
             {
               q: "¿Cada cuánto actualizáis este ranking?",
               a: "Revisamos precios y stock cada 30 días. Si algo cambia de verdad (sube mucho de precio, lo descatalogan o sale otro mejor al mismo precio), reordenamos.",
