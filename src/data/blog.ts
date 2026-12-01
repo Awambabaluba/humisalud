@@ -121,12 +121,12 @@ export const blogPosts: BlogPost[] = [
       {
         comercio: "Amazon",
         producto: "levoit-neoclassic-450s",
-        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "philips-hu2716-nanocloud",
-        href: "https://www.amazon.es/dp/B08LW4K16N?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B08LW4K16N?tag=humisalud-21",
       },
     ],
   },
@@ -468,9 +468,9 @@ export const blogPosts: BlogPost[] = [
       undefined,
     ],
     afiliados: [
-      { comercio: "Amazon", href: "https://www.amazon.es/dp/B0BZ8VVJMV?tag=david0e98-21" },
-      { comercio: "Amazon", href: "https://www.amazon.es/dp/B07PJZQZ3Q?tag=david0e98-21" },
-      { comercio: "Amazon", href: "https://www.amazon.es/dp/B07TTJ9T91?tag=david0e98-21" },
+      { comercio: "Amazon", href: "https://www.amazon.es/dp/B0BZ8VVJMV?tag=humisalud-21" },
+      { comercio: "Amazon", href: "https://www.amazon.es/dp/B07PJZQZ3Q?tag=humisalud-21" },
+      { comercio: "Amazon", href: "https://www.amazon.es/dp/B07TTJ9T91?tag=humisalud-21" },
     ],
   },
   {
@@ -631,7 +631,7 @@ export const blogPosts: BlogPost[] = [
     afiliados: [
       {
         comercio: "Amazon",
-        href: "https://www.amazon.es/dp/B0G6G6RXZW?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0G6G6RXZW?tag=humisalud-21",
       },
     ],
   },
@@ -691,7 +691,7 @@ export const blogPosts: BlogPost[] = [
     afiliados: [
       {
         comercio: "Amazon",
-        href: "https://www.amazon.es/dp/B08LW4K16N?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B08LW4K16N?tag=humisalud-21",
       },
     ],
   },
@@ -752,7 +752,7 @@ export const blogPosts: BlogPost[] = [
     afiliados: [
       {
         comercio: "Amazon",
-        href: "https://www.amazon.es/dp/B08LW4K16N?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B08LW4K16N?tag=humisalud-21",
       },
     ],
   },
@@ -816,22 +816,22 @@ export const blogPosts: BlogPost[] = [
       {
         comercio: "Amazon",
         producto: "levoit-neoclassic-450s",
-        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "cecotec-breezecare-2900-smart",
-        href: "https://www.amazon.es/dp/B0DW4G7RXS?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0DW4G7RXS?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "levoit-neoclassic-650s",
-        href: "https://www.amazon.es/dp/B0GXVZ4FXB?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0GXVZ4FXB?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "philips-hu2716-nanocloud",
-        href: "https://www.amazon.es/dp/B08LW4K16N?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B08LW4K16N?tag=humisalud-21",
       },
     ],
   },
@@ -895,17 +895,17 @@ export const blogPosts: BlogPost[] = [
       {
         comercio: "Amazon",
         producto: "levoit-neoclassic-450s",
-        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "levoit-dual-200s",
-        href: "https://www.amazon.es/dp/B0DQP1G2B2?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0DQP1G2B2?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "philips-hu2716-nanocloud",
-        href: "https://www.amazon.es/dp/B08LW4K16N?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B08LW4K16N?tag=humisalud-21",
       },
     ],
   },
@@ -959,17 +959,17 @@ export const blogPosts: BlogPost[] = [
       {
         comercio: "Amazon",
         producto: "levoit-neoclassic-450s",
-        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "levoit-dual-200s",
-        href: "https://www.amazon.es/dp/B0DQP1G2B2?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0DQP1G2B2?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "philips-hu2716-nanocloud",
-        href: "https://www.amazon.es/dp/B08LW4K16N?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B08LW4K16N?tag=humisalud-21",
       },
     ],
   },
@@ -1045,17 +1045,17 @@ export const blogPosts: BlogPost[] = [
       {
         comercio: "Amazon",
         producto: "levoit-neoclassic-450s",
-        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "levoit-dual-200s",
-        href: "https://www.amazon.es/dp/B0DQP1G2B2?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0DQP1G2B2?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "philips-hu2716-nanocloud",
-        href: "https://www.amazon.es/dp/B08LW4K16N?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B08LW4K16N?tag=humisalud-21",
       },
     ],
   },
@@ -1139,32 +1139,32 @@ export const blogPosts: BlogPost[] = [
       {
         comercio: "Amazon",
         producto: "levoit-neoclassic-450s",
-        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0GXVQVRKC?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "levoit-neoclassic-650s",
-        href: "https://www.amazon.es/dp/B0GXVZ4FXB?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0GXVZ4FXB?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "levoit-dual-200s",
-        href: "https://www.amazon.es/dp/B0DQP1G2B2?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0DQP1G2B2?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "philips-hu2716-nanocloud",
-        href: "https://www.amazon.es/dp/B08LW4K16N?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B08LW4K16N?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "levoit-oasismist-450s",
-        href: "https://www.amazon.es/dp/B0FZK91FS5?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0FZK91FS5?tag=humisalud-21",
       },
       {
         comercio: "Amazon",
         producto: "dreo-713s",
-        href: "https://www.amazon.es/dp/B0CB4CK3ZS?tag=david0e98-21",
+        href: "https://www.amazon.es/dp/B0CB4CK3ZS?tag=humisalud-21",
       },
     ],
   },

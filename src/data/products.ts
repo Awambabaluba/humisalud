@@ -155,7 +155,7 @@ export const productos: Producto[] = [
     },
     resumen:
       "Llena el hueco que tenía el catálogo entre el difusor de 300 ml y los conectados de más de 50 €. Por 39,90 € trae 4,5 L, 300 ml/h para unos 30 m² y un higrostato con modo automático que corta cuando la habitación ya está húmeda, que es justo lo que no tiene el Pure Aroma 300 Yang. Dos avisos antes de pasar por caja: el objetivo de humedad no se puede bajar del 45 %, por encima del 40 % que el RITE marca como suelo del rango de confort, y Cecotec no publica los decibelios, así que para el dormitorio no podemos decirte cuánto se oye.",
-    enlaceAfiliado: "https://www.amazon.es/dp/B0DW4G7RXS?tag=david0e98-21",
+    enlaceAfiliado: "https://www.amazon.es/dp/B0DW4G7RXS?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: "2026-11-02",
     fuentes: [
@@ -238,7 +238,7 @@ export const productos: Producto[] = [
     resumen:
       "Difusor ultrasónico de entrada que cumple para habitaciones pequeñas y para perfumar el aire de vez en cuando. No le pidas hacer de humidificador en un salón ni tenerlo encendido toda la noche en el cuarto del bebé.",
     enlaceAfiliado:
-      "https://www.amazon.es/Cecotec-Humidificador-Temporizador-aromaterapia-Ultrasilencioso/dp/B07MSJDB8M?tag=david0e98-21",
+      "https://www.amazon.es/Cecotec-Humidificador-Temporizador-aromaterapia-Ultrasilencioso/dp/B07MSJDB8M?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: HOY,
     fuentes: ["Cecotec.es (17/06/2026)", "PcComponentes (17/06/2026)", "Amazon.es (17/06/2026)"],
@@ -314,7 +314,7 @@ export const productos: Producto[] = [
     },
     resumen:
       "El primer Dreo del catálogo, pensado para el salón. Frente al Winix L500, el otro híbrido de depósito grande, sube de 400 a 500 ml/h de vapor caliente, baja de 30 a 28 dB, añade app con Alexa y Google y cuesta unos 20 € menos, aunque se queda en 6 L en vez de 7,5 L. El cartucho antical se vende aparte, así que con agua del grifo acabarás viendo polvo blanco, y la niebla caliente dispara el consumo de 26 W a 280 W.",
-    enlaceAfiliado: "https://www.amazon.es/dp/B0CB4CK3ZS?tag=david0e98-21",
+    enlaceAfiliado: "https://www.amazon.es/dp/B0CB4CK3ZS?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: "2026-10-26",
     fuentes: [
@@ -389,7 +389,7 @@ export const productos: Producto[] = [
     },
     resumen:
       "Un conectado de gama media que en las reseñas verificadas siempre sale bien parado: silencioso, con capacidad suficiente y muy fácil de limpiar. Es la apuesta más segura para un dormitorio o la habitación del bebé.",
-    enlaceAfiliado: "https://www.amazon.es/dp/B0DQP1G2B2?tag=david0e98-21",
+    enlaceAfiliado: "https://www.amazon.es/dp/B0DQP1G2B2?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: HOY,
     fuentes: [
@@ -465,7 +465,7 @@ export const productos: Producto[] = [
     },
     resumen:
       "El más silencioso del catálogo y, de momento, el que mejor encaja en un dormitorio: 21 dB, depósito para toda la noche y un higrostato que evita el error clásico de humidificar de más mientras duermes. Lleva poco en Amazon España, así que le falta el rodaje de opiniones que sí tiene el Dual 200S.",
-    enlaceAfiliado: "https://www.amazon.es/dp/B0GXVQVRKC?tag=david0e98-21",
+    enlaceAfiliado: "https://www.amazon.es/dp/B0GXVQVRKC?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: "2026-08-24",
     fuentes: [
@@ -548,7 +548,7 @@ export const productos: Producto[] = [
     },
     resumen:
       "El hermano mayor del NeoClassic 450S, y el que de verdad tiene sentido en un salón: 6,2 L para casi 50 m², 62 horas sin rellenar y 26 dB. Cuesta 40 € menos que el Winix L500 y añade app y modo automático, pero renuncia al vapor caliente. Lo de los iones de plata lo dice Levoit citando un laboratorio externo; nosotros no lo hemos medido.",
-    enlaceAfiliado: "https://www.amazon.es/dp/B0GXVZ4FXB?tag=david0e98-21",
+    enlaceAfiliado: "https://www.amazon.es/dp/B0GXVZ4FXB?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: "2026-09-07",
     fuentes: [
@@ -636,7 +636,7 @@ export const productos: Producto[] = [
     },
     resumen:
       "El único del catálogo que calienta el vapor y además se controla desde el móvil. Frente al Rowenta Aqua Boost, el otro híbrido de su tamaño, gana en casi todo lo medible: casi el doble de depósito, 45 h de autonomía frente a 15, cuatro decibelios menos y una app que el Rowenta no tiene. El pero es el de siempre en un ultrasónico: si usas agua del grifo acabarás viendo polvo blanco, y la niebla caliente al máximo se oye.",
-    enlaceAfiliado: "https://www.amazon.es/dp/B0FZK91FS5?tag=david0e98-21",
+    enlaceAfiliado: "https://www.amazon.es/dp/B0FZK91FS5?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: "2026-10-19",
     fuentes: [
@@ -716,7 +716,7 @@ export const productos: Producto[] = [
     resumen:
       "Si lo tuyo es la higiene del aire y el precio te da igual, este es el que te recomendaríamos. Eso sí, las cifras antibacterianas que aparecen en su caja son del fabricante, y así te las contamos: como datos de marca, no como comprobación independiente.",
     enlaceAfiliado:
-      "https://www.amazon.es/Philips-Serie-2000-HU2716-Humidificador/dp/B08LW4K16N?tag=david0e98-21",
+      "https://www.amazon.es/Philips-Serie-2000-HU2716-Humidificador/dp/B08LW4K16N?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: HOY,
     fuentes: ["Philips.es (17/06/2026)", "idealo.es histórico"],
@@ -779,7 +779,7 @@ export const productos: Producto[] = [
     },
     resumen:
       "Buena opción para un salón con la calefacción a tope todo el invierno. El 99,9% de eliminación bacteriana lo dice Rowenta, no nosotros.",
-    enlaceAfiliado: "https://www.amazon.es/dp/B09C6JVGBR?tag=david0e98-21",
+    enlaceAfiliado: "https://www.amazon.es/dp/B09C6JVGBR?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: HOY,
     fuentes: ["Rowenta.es (17/06/2026)", "Amazon.es (21/07/2026)"],
@@ -862,7 +862,7 @@ export const productos: Producto[] = [
     },
     resumen:
       "El segundo evaporativo del catálogo y el que mejor encaja si el agua de tu zona es dura. Al evaporar el agua en un filtro en vez de pulverizarla, no reparte minerales por la habitación, que es justo lo que se busca en el cuarto de un bebé sin tener que comprar garrafas de agua destilada. Frente al Philips HU2716, el otro evaporativo que analizamos, pasa de 2 a 5 L de depósito y de 200 a 600 ml/h, y baja de 34 a 30,7 dB en modo suspensión. A cambio cubre menos superficie, de 20 a 30 m², y el filtro de repuesto cuesta unos 26 €.",
-    enlaceAfiliado: "https://www.amazon.es/dp/B0G6G6RXZW?tag=david0e98-21",
+    enlaceAfiliado: "https://www.amazon.es/dp/B0G6G6RXZW?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: "2026-11-23",
     fuentes: [
@@ -938,7 +938,7 @@ export const productos: Producto[] = [
     resumen:
       "Un conectado con buena relación calidad-precio, sobre todo si ya tienes cacharros Xiaomi por casa. La eficacia de la luz UV-C es un dato de fabricante y, sobre todo, depende de que limpies el depósito como toca.",
     enlaceAfiliado:
-      "https://www.amazon.es/Xiaomi-Smart-Humidifier-Capacidad-autom%C3%A1tico/dp/B0BC9SDP8Z?tag=david0e98-21",
+      "https://www.amazon.es/Xiaomi-Smart-Humidifier-Capacidad-autom%C3%A1tico/dp/B0BC9SDP8Z?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: HOY,
     fuentes: ["Mi.com (17/06/2026)"],
@@ -998,7 +998,7 @@ export const productos: Producto[] = [
     resumen:
       "Para espacios grandes en los que la mayoría de modelos se quedan cortos, y el único del catálogo que combina 7,5 L con vapor caliente. Si no necesitas calentar el vapor, el NeoClassic 650S hace lo mismo por 40 € menos y encima con app.",
     enlaceAfiliado:
-      "https://www.amazon.es/Winix-Humidificador-Ultras%C3%B3nico-silencioso-humidificaci%C3%B3n/dp/B08PBZ9KH3?tag=david0e98-21",
+      "https://www.amazon.es/Winix-Humidificador-Ultras%C3%B3nico-silencioso-humidificaci%C3%B3n/dp/B08PBZ9KH3?tag=humisalud-21",
     comercio: "Amazon",
     fechaActualizacion: "2026-09-07",
     fuentes: ["Estudio HumiSalud jun 2026", "Amazon.es ficha B08PBZ9KH3 (07/09/2026)"],
