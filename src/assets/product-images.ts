@@ -12,6 +12,7 @@ import levoitOasismist from "./products/levoit-oasismist-450s.webp";
 import philips from "./products/philips-hu2716-nanocloud.webp";
 import rowenta from "./products/rowenta-aqua-perfect.webp";
 import xiaomi from "./products/xiaomi-smart-humidifier-2.webp";
+import xiaomiEvaporativo from "./products/xiaomi-smart-evaporative-humidifier-pro.webp";
 import winix from "./products/winix-l500.webp";
 
 export const PRODUCT_IMAGES: Record<string, string> = {
@@ -25,6 +26,7 @@ export const PRODUCT_IMAGES: Record<string, string> = {
   "philips-hu2716-nanocloud": philips,
   "rowenta-aqua-perfect": rowenta,
   "xiaomi-smart-humidifier-2": xiaomi,
+  "xiaomi-smart-evaporative-humidifier-pro": xiaomiEvaporativo,
   "winix-l500": winix,
 };
 
@@ -39,5 +41,6 @@ export const PRODUCT_IMAGE_CREDITS: Record<string, string> = {
   "philips-hu2716-nanocloud": "Philips / Versuni",
   "rowenta-aqua-perfect": "Rowenta / Groupe SEB",
   "xiaomi-smart-humidifier-2": "Xiaomi",
+  "xiaomi-smart-evaporative-humidifier-pro": "Xiaomi (ficha de Amazon.es)",
   "winix-l500": "Winix",
 };
