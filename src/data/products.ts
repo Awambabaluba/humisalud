@@ -78,6 +78,108 @@ const PEND = "DATO_PENDIENTE" as const;
 
 export const productos: Producto[] = [
   {
+    slug: "beurer-lb-300-plus",
+    nombre: "Beurer LB 300 Plus",
+    marca: "Beurer",
+    modelo: "LB 300 Plus",
+    imagen:
+      "https://res.cloudinary.com/beurer/image/upload/w_820,f_auto/v1705682628/stibo-live/lb300-web-main-image-de-v01-beurer.jpg",
+    precioOrientativo: "119,99 €",
+    precioMin: 119.99,
+    precioComprobadoEn: "2026-12-14",
+    rango: "Alto",
+    tecnologia: "Evaporativo",
+    capacidadL: 3,
+    coberturaM2: 45,
+    ruidoDb: 35, // 34,8 dB(A) en modo noche medidos con sonómetro por lacasasibarita.es, sobre 32,8 dB(A) de ruido de fondo; Beurer no publica dB
+    autonomiaH: 17, // 16 h 45 min en velocidad 2 medidos por lacasasibarita.es (unos 170 ml/h reales)
+    valoracionEditorial: 86,
+    idealPara: [
+      "Salones y estancias abiertas de hasta 45 m²",
+      "Zonas de agua dura, donde el polvo blanco de un ultrasónico se nota",
+      "Quien prefiera higiene verificada por un laboratorio ajeno a la marca",
+    ],
+    noRecomendadoPara: [
+      "Quien quiera control por app o asistentes de voz",
+      "Quien no quiera cambiar un filtro cada seis meses",
+      "Quien use aceites esenciales",
+      "Presupuesto ajustado",
+    ],
+    ventajas: [
+      "Evaporativo de hasta 45 m²: el único del catálogo que cubre un salón sin repartir minerales por los muebles",
+      "Ganó el comparativo de humidificadores de Stiftung Warentest de octubre de 2025, con nota global de 1,9 sobre ocho aparatos y un 0,9 en carga de gérmenes",
+      "34,8 dB(A) en modo noche medidos con sonómetro por lacasasibarita.es, con el ruido de fondo de la sala en 32,8 dB(A)",
+      "Reparte la humedad de forma pareja: 46 % a un metro y 44 % a tres metros tras tres horas en esa misma prueba",
+      "Seca el filtro al terminar, que es lo que evita dejarlo húmedo entre usos",
+      "Modo automático con la humedad relativa en pantalla y solo 26 W de consumo",
+    ],
+    inconvenientes: [
+      "Depósito de 3 L, el más pequeño de los que recomendamos para salón",
+      "Filtro de evaporación cada seis meses (referencia 110005), con coste recurrente",
+      "Sin wifi ni app, a diferencia del Levoit NeoClassic 650S o del Dreo 713S",
+      "Beurer avisa de que no admite aceites esenciales",
+      "A velocidad máxima sube a 48,2 dB(A), medidos también con sonómetro",
+    ],
+    caracteristicas: [
+      "Evaporación en frío, hasta 300 ml/h",
+      "Depósito de 3 L con tres velocidades de ventilador",
+      "Modo automático, indicación de la humedad relativa y temporizador de 1 a 9 h",
+      "Función de secado del filtro y aviso de cambio a los 6 meses",
+      "26 W de consumo, 23 x 23 x 35 cm y 2,92 kg",
+    ],
+    atributos: {
+      control: {
+        higrostato: true,
+        modoAuto: true,
+        wifiApp: false,
+        asistentesVoz: [],
+        temporizador: true, // 1 a 9 h (ficha oficial Beurer)
+        apagadoAutoSinAgua: true,
+      },
+      confort: {
+        modoNoche: true,
+        luzApagable: PEND, // el indicador de humedad es luminoso; la ficha no dice si se apaga
+        boquilla360: false, // evaporativo: no tiene boquilla, el aire sale por la rejilla superior
+        indicadorAgua: true,
+        topFill: PEND,
+      },
+      mantenimiento: {
+        filtroRequerido: true,
+        filtroCosteAnualEur: PEND, // el recambio 110005 se mueve entre 21 y 28 € según tienda, y dura 6 meses
+        bocaAncha: PEND,
+        cartuchoAntical: false, // no hace falta: la cal queda retenida en el filtro
+        autolimpieza: false,
+        uvc: false,
+      },
+      extras: {
+        aromaterapia: false, // la ficha de Beurer lo descarta expresamente
+        vaporCaliente: false,
+        ionizador: false,
+        consumoW: 26,
+      },
+    },
+    resumen:
+      "El primer Beurer del catálogo y el único evaporativo que cubre un salón de verdad: hasta 45 m², frente a los 32 m² del Philips HU2716 y los 20 a 30 m² del Xiaomi evaporativo. También es el único aparato que tenemos analizado que ha ganado el comparativo de una organización de consumidores, el de Stiftung Warentest de octubre de 2025, donde además sacó la mejor nota en carga de gérmenes. En las medidas con sonómetro de lacasasibarita.es se queda en 34,8 dB(A) en modo noche y reparte la humedad casi igual a uno y a tres metros, el punto flaco habitual en una estancia grande. A cambio el depósito es de solo 3 L, no tiene app y el filtro se cambia cada seis meses.",
+    enlaceAfiliado: "https://www.amazon.es/dp/B0CB7WFC2V?tag=humisalud-21",
+    comercio: "Amazon",
+    fechaActualizacion: "2026-12-14",
+    fuentes: [
+      "Beurer.com, ficha oficial LB 300 Plus en español (14/12/2026)",
+      "Beurer.com, ficha global LB 300 Plus (14/12/2026)",
+      "lacasasibarita.es, prueba del Beurer LB 300 Plus con sonómetro y ruido de fondo (14/12/2026)",
+      "Infoboard.de, resultado del comparativo de Stiftung Warentest 10/2025 (14/12/2026)",
+      "Motivs.eu, ficha técnica LB 300 Plus (14/12/2026)",
+      "Globerada.com, comparador de precios del LB 300 Plus (14/12/2026)",
+    ],
+    datosPendientes: [
+      "Precio exacto en Amazon.es: los 119,99 € salen del comparador de Globerada y de la prueba de lacasasibarita.es; la ficha de Amazon.es responde 503 y no se pudo leer",
+      "Coste anual del filtro: el recambio 110005 va de 21 a 28 € según tienda y dura 6 meses",
+      "Rellenado superior y boca ancha del depósito (no constan en la ficha de Beurer)",
+      "Si la luz del indicador de humedad se puede apagar",
+      "Decibelios oficiales: Beurer no los publica, y los 34,8 y 48,2 dB(A) son medidas de lacasasibarita.es",
+    ],
+  },
+  {
     slug: "cecotec-breezecare-2900-smart",
     nombre: "Cecotec BreezeCare 2900 Smart",
     marca: "Cecotec",
