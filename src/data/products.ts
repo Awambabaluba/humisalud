@@ -185,6 +185,7 @@ export const productos: Producto[] = [
     nombre: "Cecotec BreezeCare 2900 Smart",
     marca: "Cecotec",
     modelo: "BreezeCare 2900 Smart",
+    imagen: "https://m.media-amazon.com/images/I/71bqLFLHK7L._AC_SL1500_.jpg",
     precioOrientativo: "39,90 €",
     precioMin: 37.9,
     precioReferencia: 39.9,
@@ -280,6 +281,7 @@ export const productos: Producto[] = [
     nombre: "Cecotec Pure Aroma 300 Yang",
     marca: "Cecotec",
     modelo: "Pure Aroma 300 Yang",
+    imagen: "https://m.media-amazon.com/images/I/611U4nRGkkL._AC_SL1000_.jpg",
     precioOrientativo: "26,90 €",
     precioMin: 20.3,
     precioReferencia: 26.9,
@@ -437,6 +439,8 @@ export const productos: Producto[] = [
     nombre: "Levoit Dual 200S",
     marca: "Levoit",
     modelo: "Dual 200S",
+    imagen:
+      "https://levoit.com/cdn/shop/products/dual-200s-smart-top-fill-humidifier-509863.jpg?v=1763633383",
     precioOrientativo: "69,99 €",
     precioMin: 59.99,
     precioReferencia: 69.99,
@@ -507,6 +511,7 @@ export const productos: Producto[] = [
     nombre: "Levoit NeoClassic 450S",
     marca: "Levoit",
     modelo: "NeoClassic 450S",
+    imagen: "https://m.media-amazon.com/images/I/61K9+jgiBQL._AC_SL1500_.jpg",
     precioOrientativo: "59,99 €",
     precioMin: 53.99,
     precioReferencia: 64.6,
@@ -587,6 +592,7 @@ export const productos: Producto[] = [
     nombre: "Levoit NeoClassic 650S",
     marca: "Levoit",
     modelo: "NeoClassic 650S",
+    imagen: "https://m.media-amazon.com/images/I/61y6dJyR31L._AC_SL1500_.jpg",
     precioOrientativo: "89,99 €",
     precioMin: 89.99,
     precioReferencia: 89.99,
@@ -754,10 +760,109 @@ export const productos: Producto[] = [
     ],
   },
   {
+    slug: "levoit-superior-studio-450s",
+    nombre: "Levoit Superior Studio 450S Smart",
+    marca: "Levoit",
+    modelo: "Superior Studio 450S Smart (LEH-S451S-WEU)",
+    imagen: "https://m.media-amazon.com/images/I/71YPw6gsbxL._AC_SL1500_.jpg",
+    precioOrientativo: "149,99 €",
+    precioMin: 149.99,
+    precioReferencia: 149.99,
+    precioComprobadoEn: "2026-12-23",
+    rango: "Premium",
+    tecnologia: "Evaporativo",
+    capacidadL: 4.5,
+    coberturaM2: 55.7, // 600 ft² en la nota de prensa de Levoit; 55,7 m² en la ficha de Amazon.es
+    ruidoDb: 19, // 19 dB(A) a la velocidad más baja del ventilador y 45 dB(A) a máxima potencia, medidos por Levoit a 1,5 m
+    autonomiaH: 40, // 40 h a la velocidad mínima; 10 h a la máxima (nota de prensa Levoit)
+    valoracionEditorial: 86,
+    idealPara: [
+      "Salones y dormitorios grandes de hasta 55 m²",
+      "Zonas de agua dura, porque admite agua del grifo sin repartir polvo blanco",
+      "Quien quiera un evaporativo con app y sin filtro de usar y tirar",
+    ],
+    noRecomendadoPara: [
+      "Presupuesto ajustado: es el más caro del catálogo",
+      "Quien necesite caudal alto durante muchas horas seguidas",
+      "Quien busque vapor caliente",
+    ],
+    ventajas: [
+      "400 ml/h para 55,7 m²: el evaporativo de mayor cobertura del catálogo, por delante de los 45 m² del Beurer LB 300 Plus y de los 30 m² del Xiaomi evaporativo",
+      "19 dB(A) a la velocidad mínima del ventilador, la cifra declarada más baja de todo el catálogo",
+      "Filtro de mecha lavable a máquina, con una vida declarada de hasta 2 años lavándolo una vez por semana",
+      "Modo de descalcificación automático con ácido cítrico y secado posterior del filtro",
+      "Depósito, soporte y marco del filtro desmontables y aptos para lavavajillas",
+      "12 W de consumo, el más bajo del catálogo, y llenado superior",
+    ],
+    inconvenientes: [
+      "149,99 €: nunca habíamos fichado nada tan caro",
+      "Las 40 h de autonomía son a la velocidad mínima; a máxima potencia se queda en 10 h",
+      "A máxima potencia sube a 45 dB(A), muy lejos de los 19 dB del modo tranquilo",
+      "Los 2 años de filtro son un dato de Levoit y dependen de lavarlo cada semana",
+      "Levoit no nombra asistentes de voz concretos: la nota de prensa solo habla de la app VeSync",
+    ],
+    caracteristicas: [
+      "Evaporativo sin niebla, hasta 400 ml/h con agua del grifo",
+      "Depósito de 4,5 L con llenado superior y mando a distancia",
+      "Conectado (VeSync) con modo automático, modo Dormir y programación horaria",
+      "Modo de descalcificación y piezas aptas para lavavajillas",
+      "12 W de consumo, 23 x 23 x 40 cm y 2,76 kg",
+    ],
+    atributos: {
+      control: {
+        higrostato: true,
+        modoAuto: true,
+        wifiApp: true,
+        asistentesVoz: PEND, // la nota de prensa solo nombra la app VeSync
+        temporizador: true, // programación horaria desde la app
+        apagadoAutoSinAgua: PEND,
+      },
+      confort: {
+        modoNoche: true, // modo Dormir en la app
+        luzApagable: PEND,
+        boquilla360: false, // evaporativo: el aire sale por el aro superior, no hay boquilla
+        indicadorAgua: true, // depósito translúcido con marcas MAX y MIN
+        topFill: true,
+      },
+      mantenimiento: {
+        filtroRequerido: true,
+        filtroCosteAnualEur: PEND, // Levoit vende el recambio a 24,99 dólares en Estados Unidos; sin precio publicado en España
+        bocaAncha: true,
+        cartuchoAntical: false, // no hace falta: la cal queda retenida en el filtro de mecha
+        autolimpieza: true,
+        uvc: false,
+      },
+      extras: {
+        aromaterapia: PEND,
+        vaporCaliente: false,
+        ionizador: false,
+        consumoW: 12,
+      },
+    },
+    resumen:
+      "El evaporativo más grande que tenemos fichado y el que menos mantenimiento pide. Cubre 55,7 m² frente a los 45 m² del Beurer LB 300 Plus y los 20 a 30 m² del Xiaomi evaporativo, y a diferencia del Beurer se maneja desde el móvil. Lo que de verdad lo separa del resto es el filtro: en vez de cambiarlo cada seis meses como el Philips HU2716, se lava a máquina y Levoit le declara hasta dos años de vida. Suma un ciclo de descalcificación automático y piezas al lavavajillas, así que la limpieza deja de ser el motivo por el que estos aparatos acaban en un armario. El precio es el pero, porque 149,99 € es lo más caro que hemos puesto en el catálogo, y los 19 dB(A) y los dos años de filtro son cifras de Levoit, no medidas nuestras.",
+    enlaceAfiliado: "https://www.amazon.es/dp/B0H4GDBB7Y?tag=humisalud-21",
+    comercio: "Amazon",
+    fechaActualizacion: "2026-12-23",
+    fuentes: [
+      "Amazon.es ficha B0H4GDBB7Y (23/12/2026)",
+      "Nota de prensa de Levoit sobre el lanzamiento del Superior Studio Smart (03/06/2026)",
+      "Levoit.com ficha Superior Studio Evaporative Humidifier (23/12/2026)",
+    ],
+    datosPendientes: [
+      "Asistentes de voz concretos (la nota de prensa solo nombra la app VeSync)",
+      "Precio del filtro de recambio en España: Levoit lo vende a 24,99 dólares en Estados Unidos",
+      "Apagado automático por falta de agua",
+      "Si la luz del depósito se puede apagar y si admite aceites esenciales",
+      "Decibelios medidos por un tercero: los 19 y 45 dB(A) son datos de Levoit a 1,5 m",
+    ],
+  },
+  {
     slug: "philips-hu2716-nanocloud",
     nombre: "Philips HU2716 NanoCloud",
     marca: "Philips",
     modelo: "HU2716",
+    imagen: "https://m.media-amazon.com/images/I/51ykV2xZIyL._AC_SL1500_.jpg",
     precioOrientativo: "~80 €–141 € según tienda/fecha",
     precioMin: 118.99,
     precioReferencia: 118.99,
@@ -830,6 +935,7 @@ export const productos: Producto[] = [
     nombre: "Rowenta Aqua Boost",
     marca: "Rowenta",
     modelo: "Aqua Boost HU4020",
+    imagen: "https://m.media-amazon.com/images/I/51UWdCJgLsL._AC_SL1172_.jpg",
     precioOrientativo: "95,20 €",
     precioMin: 109,
     precioReferencia: 109,
@@ -991,6 +1097,7 @@ export const productos: Producto[] = [
     nombre: "Xiaomi Smart Humidifier 2",
     marca: "Xiaomi",
     modelo: "Smart Humidifier 2",
+    imagen: "https://m.media-amazon.com/images/I/41OWTeKQRqL._AC_SL1500_.jpg",
     precioOrientativo: "54,99 €",
     precioMin: 43.31,
     precioReferencia: 54.99,
@@ -1055,6 +1162,7 @@ export const productos: Producto[] = [
     nombre: "Winix L500",
     marca: "Winix",
     modelo: "L500",
+    imagen: "https://m.media-amazon.com/images/I/6165FnG-kfL._AC_SL1500_.jpg",
     precioOrientativo: "129,00 €",
     precioMin: 129,
     precioReferencia: 129,
