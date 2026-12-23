@@ -24,6 +24,11 @@ import { chromium } from "playwright-core";
 const __dirname = resolve(fileURLToPath(import.meta.url), "..");
 const ROOT = resolve(__dirname, "..");
 const PRODUCTS_FILE = join(ROOT, "src/data/products.ts");
+// Fallos seguidos por producto (fuera de git: scripts/fallos-precio.json está en .git/info/exclude).
+// 23/12/2026: sin esto un producto agotado en Amazon seguía meses en la web con su último precio.
+const FALLOS_FILE = join(__dirname, "fallos-precio.json");
+const SEGUIDAS_PARA_AGOTADO = 3; // 3 comprobaciones seguidas «no disponible» (la rutina es diaria)
+
 
 // Perfil dedicado FUERA del repo (guarda cookies de sesión — no debe subir a GitHub).
 // Es el mismo perfil que usa AspiraBot: ya tiene cookies de amazon.es acumuladas.
@@ -197,6 +202,9 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   let content = readFileSync(PRODUCTS_FILE, "utf-8");
   const productLinks = extractProducts(content);
+  let fallos = {};
+  try { fallos = JSON.parse(readFileSync(FALLOS_FILE, "utf-8")); } catch { fallos = {}; }
+  const reOrientativo = (slug) => new RegExp(`(slug: "${slug}"[\\s\\S]*?precioOrientativo: ")([^"]*)(")`);
 
   await initBrowser();
 
@@ -218,8 +226,27 @@ async function main() {
     try {
       livePriceNum = cleanNumber(await fetchAmazonPrice(amazonLink));
     } catch (e) {
-      results.push({ slug, status: "ERROR", detail: e.message });
+      const agotado = /no disponible/i.test(e.message);
+      const f = (fallos[slug] = fallos[slug] || { agotado: 0, sinPrecio: 0 });
+      if (agotado) { f.agotado += 1; f.sinPrecio = 0; } else { f.sinPrecio += 1; }
+      const mOr = content.match(reOrientativo(slug));
+      if (agotado && f.agotado >= SEGUIDAS_PARA_AGOTADO && mOr && !/no disponible/i.test(mOr[2])) {
+        content = content.replace(reOrientativo(slug), `$1no disponible$3`);
+        results.push({ slug, status: "AGOTADO", detail: `${f.agotado} comprobaciones seguidas sin stock: marcado «no disponible» (la web lo oculta)` });
+      } else {
+        const extra = agotado ? ` (${f.agotado}/${SEGUIDAS_PARA_AGOTADO} seguidas)` : ` (${f.sinPrecio} seguidas sin leer)`;
+        results.push({ slug, status: "ERROR", detail: e.message + extra });
+      }
       continue;
+    }
+    // Precio leído: se reinician los fallos y, si estaba marcado agotado, VUELVE a la web.
+    fallos[slug] = { agotado: 0, sinPrecio: 0 };
+    {
+      const mOr = content.match(reOrientativo(slug));
+      if (mOr && /no disponible/i.test(mOr[2])) {
+        content = content.replace(reOrientativo(slug), `$1${livePriceNum.toFixed(2).replace(".", ",")} €$3`);
+        results.push({ slug, status: "VUELVE", detail: "vuelve a tener stock: deja de estar «no disponible»" });
+      }
     }
 
     if (hasPrice) {
@@ -288,6 +315,7 @@ async function main() {
   const dryRun = process.argv.includes("--dry-run");
   if (!dryRun) {
     writeFileSync(PRODUCTS_FILE, content, "utf-8");
+    writeFileSync(FALLOS_FILE, JSON.stringify(fallos, null, 1), "utf-8");
   } else {
     console.log("(--dry-run: no se ha escrito nada en products.ts)");
   }
@@ -301,6 +329,10 @@ async function main() {
     if (r.status === "ERROR") {
       errors++;
       console.log(`ERROR  ${r.slug}: ${r.detail}`);
+    } else if (r.status === "AGOTADO") {
+      console.log(`AGOTADO ${r.slug}: ${r.detail}`);
+    } else if (r.status === "VUELVE") {
+      console.log(`VUELVE ${r.slug}: ${r.detail}`);
     } else if (r.status === "SKIP") {
       console.log(`SKIP   ${r.slug}: ${r.detail}`);
     } else if (r.status === "SOSPECHOSO") {
