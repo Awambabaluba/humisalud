@@ -17,6 +17,7 @@
 // Uso: node scripts/check-prices.js [--dry-run] [--verbose]
 
 import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
@@ -28,6 +29,9 @@ const PRODUCTS_FILE = join(ROOT, "src/data/products.ts");
 // 23/12/2026: sin esto un producto agotado en Amazon seguía meses en la web con su último precio.
 const FALLOS_FILE = join(__dirname, "fallos-precio.json");
 const SEGUIDAS_PARA_AGOTADO = 3; // 3 comprobaciones seguidas «no disponible» (la rutina es diaria)
+// Sin botón de compra (Amazon no enseña precio) varias pasadas seguidas = no se puede comprar.
+const SEGUIDAS_SIN_PRECIO = 5;
+const AVISAR_DESDE = 3; // a partir de 3 seguidas sin leer, aviso por Telegram aunque aún no se oculte
 
 
 // Perfil dedicado FUERA del repo (guarda cookies de sesión — no debe subir a GitHub).
@@ -226,17 +230,10 @@ async function main() {
     try {
       livePriceNum = cleanNumber(await fetchAmazonPrice(amazonLink));
     } catch (e) {
+      // Solo se cuenta aquí; se decide al final, cuando se sabe si Amazon estaba bloqueando.
       const agotado = /no disponible/i.test(e.message);
-      const f = (fallos[slug] = fallos[slug] || { agotado: 0, sinPrecio: 0 });
-      if (agotado) { f.agotado += 1; f.sinPrecio = 0; } else { f.sinPrecio += 1; }
-      const mOr = content.match(reOrientativo(slug));
-      if (agotado && f.agotado >= SEGUIDAS_PARA_AGOTADO && mOr && !/no disponible/i.test(mOr[2])) {
-        content = content.replace(reOrientativo(slug), `$1no disponible$3`);
-        results.push({ slug, status: "AGOTADO", detail: `${f.agotado} comprobaciones seguidas sin stock: marcado «no disponible» (la web lo oculta)` });
-      } else {
-        const extra = agotado ? ` (${f.agotado}/${SEGUIDAS_PARA_AGOTADO} seguidas)` : ` (${f.sinPrecio} seguidas sin leer)`;
-        results.push({ slug, status: "ERROR", detail: e.message + extra });
-      }
+      const sinBoton = /\(sin precio\)/.test(e.message); // captcha/interstitial = bloqueo, no cuenta
+      results.push({ slug, status: "ERROR", detail: e.message, agotado, sinBoton });
       continue;
     }
     // Precio leído: se reinician los fallos y, si estaba marcado agotado, VUELVE a la web.
@@ -312,10 +309,55 @@ async function main() {
 
   await ctx.close();
 
+  // --- Agotados y precios sin leer (23/12/2026) ---
+  // Si Amazon bloqueó la pasada (menos de la mitad leídos) no se toca ningún contador.
+  const intentados = new Set(results.filter((r) => r.status !== "SKIP").map((r) => r.slug)).size;
+  const conError = new Set(results.filter((r) => r.status === "ERROR").map((r) => r.slug));
+  const pasadaFiable = intentados > 0 && intentados - conError.size >= intentados / 2;
+  const avisos = [];
+  if (pasadaFiable) {
+    for (const r of results) {
+      if (r.status !== "ERROR") { if (r.status !== "SKIP") fallos[r.slug] = { agotado: 0, sinPrecio: 0 }; continue; }
+      const f = (fallos[r.slug] = fallos[r.slug] || { agotado: 0, sinPrecio: 0 });
+      if (r.agotado) f.agotado += 1;
+      else if (r.sinBoton) f.sinPrecio += 1;
+      else continue;
+      const mOr = content.match(reOrientativo(r.slug));
+      if (!mOr) continue;
+      const yaOculto = /no disponible/i.test(mOr[2]);
+      const motivo =
+        f.agotado >= SEGUIDAS_PARA_AGOTADO ? `${f.agotado} pasadas seguidas «no disponible» en Amazon`
+        : f.sinPrecio >= SEGUIDAS_SIN_PRECIO ? `${f.sinPrecio} pasadas seguidas sin botón de compra`
+        : null;
+      if (motivo && !yaOculto) {
+        content = content.replace(reOrientativo(r.slug), `$1no disponible$3`);
+        r.status = "AGOTADO";
+        r.detail = `${motivo}: marcado «no disponible», la web lo oculta (antes ${mOr[2]})`;
+        avisos.push(`🔴 ${r.slug}: oculto (${motivo}; mostraba ${mOr[2]})`);
+      } else if (!motivo && !yaOculto && (f.agotado >= AVISAR_DESDE - 1 || f.sinPrecio >= AVISAR_DESDE)) {
+        r.detail += ` (${f.agotado ? f.agotado + " seguidas sin stock" : f.sinPrecio + " seguidas sin precio"})`;
+        avisos.push(`🟡 ${r.slug}: ${r.detail}; la web sigue con ${mOr[2]}`);
+      }
+    }
+  }
+  for (const r of results) if (r.status === "VUELVE") avisos.push(`🟢 ${r.slug}: ${r.detail}`);
+
   const dryRun = process.argv.includes("--dry-run");
   if (!dryRun) {
     writeFileSync(PRODUCTS_FILE, content, "utf-8");
-    writeFileSync(FALLOS_FILE, JSON.stringify(fallos, null, 1), "utf-8");
+    if (pasadaFiable) writeFileSync(FALLOS_FILE, JSON.stringify(fallos, null, 1), "utf-8");
+    if (avisos.length) {
+      const texto = `HumiSalud · precios ${today}\n` + avisos.join("\n");
+      try {
+        execFileSync(
+          "C:\\Users\\juand\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          ["-X", "utf8", "-c", "import sys; sys.path.insert(0, r'C:\\Users\\juand\\Proyectos\\automation'); from lib_common import tg_message; tg_message(sys.argv[1])", texto],
+          { stdio: "ignore", timeout: 30000 },
+        );
+      } catch (e) {
+        console.log("(no se pudo avisar por Telegram: " + e.message + ")");
+      }
+    }
   } else {
     console.log("(--dry-run: no se ha escrito nada en products.ts)");
   }
