@@ -442,9 +442,9 @@ export const productos: Producto[] = [
     imagen:
       "https://levoit.com/cdn/shop/products/dual-200s-smart-top-fill-humidifier-509863.jpg?v=1763633383",
     precioOrientativo: "69,99 €",
-    precioMin: 59.99,
+    precioMin: 52.99,
     precioReferencia: 69.99,
-    precioComprobadoEn: "2026-12-21",
+    precioComprobadoEn: "2026-12-25",
     rango: "Medio",
     tecnologia: "Ultrasónico",
     capacidadL: 3,
