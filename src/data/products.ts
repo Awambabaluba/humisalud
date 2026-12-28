@@ -1254,9 +1254,9 @@ export const mejoresPorCategoria = {
   calidadPrecio: "cecotec-pure-aroma-300-yang",
   economico: "cecotec-pure-aroma-300-yang",
   bebe: "philips-hu2716-nanocloud",
-  dormitorioSilencioso: "levoit-neoclassic-450s",
+  dormitorioSilencioso: "levoit-superior-studio-450s",
   alergias: "philips-hu2716-nanocloud",
-  salon: "dreo-713s",
+  salon: "levoit-superior-studio-450s",
   inteligente: "levoit-dual-200s",
-  estanciasGrandes: "dreo-713s",
+  estanciasGrandes: "levoit-superior-studio-450s",
 } as const;
