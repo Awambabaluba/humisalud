@@ -858,6 +858,109 @@ export const productos: Producto[] = [
     ],
   },
   {
+    slug: "meaco-armin-680",
+    nombre: "Meaco Armin 680",
+    marca: "Meaco",
+    modelo: "Armin 680",
+    imagen: "https://m.media-amazon.com/images/I/61koY8lnYmL._AC_SL1500_.jpg",
+    precioOrientativo: "223,49 €",
+    precioMin: 223.49,
+    precioReferencia: 223.49,
+    precioComprobadoEn: "2026-12-28",
+    rango: "Premium",
+    tecnologia: "Evaporativo",
+    capacidadL: 4.7,
+    coberturaM2: 89, // dato de Meaco; el de mayor cobertura declarada del catálogo
+    ruidoDb: 24, // 24 dB en modo nocturno; 35 dB en el intermedio y 44 dB en Turbo (ficha Amazon.es)
+    autonomiaH: 7, // casi 7 h a máxima potencia (ETM Testmagazin); Meaco no publica la autonomía en modo nocturno
+    valoracionEditorial: 86,
+    idealPara: [
+      "Salones abiertos y espacios de más de 50 m², donde el resto del catálogo se queda corto",
+      "Zonas de agua dura, porque admite agua del grifo sin repartir polvo blanco",
+      "Quien busque consumo bajo en un aparato encendido muchas horas",
+    ],
+    noRecomendadoPara: [
+      "Presupuesto ajustado: es el más caro que hemos fichado",
+      "Quien quiera control por app o asistentes de voz",
+      "Quien no quiera cambiar almohadillas cada tres a seis meses",
+      "Habitaciones pequeñas, donde sobra de largo",
+    ],
+    ventajas: [
+      "ETM Testmagazin lo nombró vencedor y ganador del apartado de ahorro energético en su comparativo de seis humidificadores de marzo de 2026, con un 94,9 % y la nota «sehr gut»",
+      "Hasta 89 m² y 680 ml/h declarados: la mayor cobertura y el mayor caudal de todo el catálogo",
+      "En ese mismo test midieron entre 5,0 y 10,7 W, el consumo más bajo que hemos visto en un aparato de este tamaño",
+      "24 dB en modo nocturno, por delante del Beurer LB 300 Plus y de los evaporativos de Philips y Xiaomi",
+      "Depósito de 4,7 L apto para lavavajillas, con tres formas de llenarlo y nivel máximo visible desde cualquier ángulo",
+      "Tres años de garantía, uno más de lo habitual en la categoría",
+    ],
+    inconvenientes: [
+      "223,49 €, unos 70 € por encima del Levoit Superior Studio 450S, que hasta ahora era el más caro",
+      "ETM midió unos 366 ml/h a máxima potencia, bastante por debajo de los 680 ml/h de la caja",
+      "Las almohadillas se cambian cada tres a seis meses y el pack de dos cuesta 29,99 libras en la tienda británica de Meaco",
+      "Sin wifi ni app, a diferencia del Dreo 713S o del Levoit NeoClassic 650S",
+      "Casi 7 h de autonomía a máxima potencia: para una noche larga hay que bajar de velocidad",
+      "El higrostato no baja del 40 %, así que no sirve para alergia a los ácaros si buscas quedarte por debajo",
+    ],
+    caracteristicas: [
+      "Evaporativo sin niebla, hasta 680 ml/h declarados con agua del grifo",
+      "Depósito de 4,7 L con almohadillas de evaporación dobles y esterilla Silvertex",
+      "Higrostato ajustable del 40 % al 70 % y tres modos: Inteligente, Turbo y Nocturno",
+      "Ruido de 24, 35 y 44 dB y consumo de 1,4, 5,6 y 11 W según el nivel",
+      "34,3 x 28,5 x 33,8 cm y 4,2 kg, con pantalla digital táctil y apagado automático sin agua",
+    ],
+    atributos: {
+      control: {
+        higrostato: true,
+        modoAuto: true, // modo Inteligente
+        wifiApp: false, // la ficha de Meaco responde «No» a wifi y a app
+        asistentesVoz: [],
+        temporizador: PEND, // ni Meaco ni Amazon.es lo mencionan
+        apagadoAutoSinAgua: true,
+      },
+      confort: {
+        modoNoche: true,
+        luzApagable: PEND,
+        boquilla360: false, // evaporativo: el aire sale por la rejilla superior
+        indicadorAgua: true, // ventana de nivel con marca MAX visible desde todos los ángulos
+        topFill: true, // una de las tres formas de llenado es por la tapa superior
+      },
+      mantenimiento: {
+        filtroRequerido: true,
+        filtroCosteAnualEur: PEND, // el pack de dos almohadillas va a 29,99 libras y dura de 3 a 6 meses
+        bocaAncha: true, // depósito extraíble y apto para lavavajillas
+        cartuchoAntical: false, // no hace falta: la cal queda retenida en las almohadillas
+        autolimpieza: false,
+        uvc: false, // la higiene la fía a la esterilla Silvertex, no a luz UV
+      },
+      extras: {
+        aromaterapia: PEND, // no consta en la ficha de Meaco ni en la de Amazon.es
+        vaporCaliente: false,
+        ionizador: false,
+        consumoW: 11,
+      },
+    },
+    resumen:
+      "El evaporativo que estira el catálogo hasta donde no llegaba nadie: 89 m² declarados, frente a los 55,7 m² del Levoit Superior Studio 450S y los 51 m² del Dreo 713S. Es también el segundo aparato que tenemos analizado con una victoria en el comparativo de un laboratorio ajeno a la marca, porque ETM Testmagazin lo puso primero de seis en marzo de 2026 con un 94,9 %, por delante del Beurer LB 300 Plus. Admite agua del grifo, gasta entre 5 y 11 W y en modo nocturno se queda en 24 dB. Hay dos peros grandes. Cuesta 223,49 €, lo más caro que hemos puesto en el catálogo, y en ese mismo test midieron unos 366 ml/h a máxima potencia, la mitad de los 680 ml/h que anuncia la caja. Para un salón normal de 40 o 50 m² el Dreo 713S sigue saliendo mucho más a cuenta.",
+    enlaceAfiliado: "https://www.amazon.es/dp/B0DHHHSDLJ?tag=humisalud-21",
+    comercio: "Amazon",
+    fechaActualizacion: "2026-12-28",
+    fuentes: [
+      "Amazon.es ficha B0DHHHSDLJ (28/12/2026)",
+      "Meaco.com ficha Armin 680, apartado de especificaciones (28/12/2026)",
+      "ETM Testmagazin, comparativo de seis humidificadores publicado el 27/02/2026, edición 03/2026 número 247",
+      "Blog europeo de Meaco sobre el resultado del test de ETM (26/03/2026)",
+      "Testberichte.de, recopilación de tests del Armin 680 con las medidas de ETM (28/12/2026)",
+      "Beurer.com, nota de prensa con el 93,9 % del LB 300 Plus en ese mismo test (24/03/2026)",
+    ],
+    datosPendientes: [
+      "Autonomía en modo nocturno: Meaco solo publica el caudal máximo y ETM midió casi 7 h a plena potencia",
+      "Coste anual de las almohadillas en euros: el pack de dos está a 29,99 libras en la tienda británica y dura de 3 a 6 meses",
+      "Temporizador programable (no consta en la ficha de Meaco ni en la de Amazon.es)",
+      "Si admite aceites esenciales",
+      "Si la pantalla se puede apagar del todo por la noche",
+    ],
+  },
+  {
     slug: "philips-hu2716-nanocloud",
     nombre: "Philips HU2716 NanoCloud",
     marca: "Philips",
